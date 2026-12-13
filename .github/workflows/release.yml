@@ -25,7 +25,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
     - name: Extract Tag from Event
       id: extract_tag
@@ -62,12 +62,12 @@ jobs:
         Write-Host "Identified Tag: $env:TAG"
 
     - name: Set up Go
-      uses: actions/setup-go@v5
+      uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
       with:
         go-version: '${{ env.GO_VERSION }}'
 
     - name: Cache Go Modules
-      uses: actions/cache@v4
+      uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: |
           ~/.cache/go-build
@@ -77,7 +77,7 @@ jobs:
           ${{ runner.os }}-go-
 
     - name: Cache QuikGo
-      uses: actions/cache@v4
+      uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: |
           ~/go/bin
@@ -129,7 +129,7 @@ jobs:
         & $resourceHackerPath -open $exe -save $exe -action add -res $iconFile -mask ICONGROUP,MAINICON
 
     - name: Sign Executables
-      uses: azure/trusted-signing-action@v0.5.0
+      uses: azure/trusted-signing-action@07c81171dd46a04e1b9f382b6c693815828bbbf7 # v0.5.0
       with:
         azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
         azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
@@ -292,7 +292,7 @@ jobs:
       shell: pwsh
 
     - name: Sign Installer
-      uses: azure/trusted-signing-action@v0.5.0
+      uses: azure/trusted-signing-action@07c81171dd46a04e1b9f382b6c693815828bbbf7 # v0.5.0
       with:
         azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
         azure-client-id: ${{ secrets.INSTALLER_AZURE_CLIENT_ID }}
@@ -329,7 +329,7 @@ jobs:
       shell: pwsh
 
     - name: Attestation
-      uses: actions/attest-build-provenance@v2
+      uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
       id: attest
       with:
         subject-path: |
@@ -340,7 +340,7 @@ jobs:
         github-token: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Release
-      uses: softprops/action-gh-release@v2
+      uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
       if: success()
       with:
         tag_name: ${{ env.TAG }}
@@ -354,7 +354,7 @@ jobs:
 
     - name: Add Attestation Report to Release Notes
       if: success()
-      uses: softprops/action-gh-release@v2
+      uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
       with:
         tag_name: ${{ env.TAG }}
         body: |
@@ -370,7 +370,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       with:
         fetch-depth: 0  # Ensures that all references, including tags, are fetched
         ref: ${{ github.event.workflow_run.head_sha }}
