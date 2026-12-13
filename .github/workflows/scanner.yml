@@ -15,7 +15,7 @@ jobs:
     steps:
     - name: Get latest release details
       id: get_latest_release
-      uses: actions/github-script@v7
+      uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
       with:
         script: |
           const { data: latestRelease } = await github.rest.repos.getLatestRelease({
@@ -43,7 +43,7 @@ jobs:
       run: ls -alh ./
 
     - name: Scan with VirusTotal
-      uses: WoozyMasta/virustotal-action@v1.0.0
+      uses: WoozyMasta/virustotal-action@d870b8a12a0934da91bd9f92d1259224a488d6be # v1.0.0
       id: scan
       with:
         vt_api_key: ${{ secrets.VIRUSTOTAL_API_KEY }}
@@ -75,7 +75,7 @@ jobs:
         echo "NOTES=$notes" >> $GITHUB_OUTPUT
 
     - name: Update release body
-      uses: softprops/action-gh-release@v2
+      uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
       with:
         tag_name: ${{ steps.get_latest_release.outputs.tag }}
         body: |
